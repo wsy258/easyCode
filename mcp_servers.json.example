@@ -1,0 +1,23 @@
+{
+  "_comment": "MCP Server 配置。启动 Agent 时会自动连接这些 Server，把它们的工具注册为本地 Skill。",
+  "servers": {
+    "filesystem": {
+      "_comment": "文件系统 MCP Server（需要安装 Node.js 和 npx）。把 WORKING_DIR 替换为你的项目目录，Agent 就能读写该目录下的文件。",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "WORKING_DIR"],
+      "cwd": "."
+    },
+    "github": {
+      "_comment": "GitHub MCP Server（需要 GITHUB_TOKEN 环境变量）。示例：https://github.com/microsoft/inshellisense",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "cwd": "."
+    },
+    "python_script": {
+      "_comment": "自定义 Python MCP Server。你可以写任意 Python 脚本遵循 MCP 协议，暴露自己的工具。",
+      "command": "python",
+      "args": ["-m", "path.to.your.mcp.server"],
+      "cwd": "."
+    }
+  }
+}

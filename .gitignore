@@ -1,0 +1,78 @@
+# ====== Git 忽略文件 .gitignore ======
+# 注意：本项目包含个人隐私信息和运行时生成的文件，请勿提交以下内容。
+
+# ---- Python 运行时 ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# ---- 环境变量 / 密钥（重要！） ----
+.env
+.env.*
+*.secret
+*.pem
+*.key
+
+# ---- 会话 / 记忆 / 个人对话历史（非常重要！） ----
+# 这些文件包含你的实际对话内容，绝对不要提交到公开仓库
+memory_web.json
+memory.json
+memory_*.json
+*.session
+
+# ---- 本地私有知识库（非常重要！） ----
+# docs/ 目录存放作者的私人资料（个人简介、内部文档等）
+docs/
+# chroma_db/ 是基于 docs/ 生成的向量索引，包含文档向量化后的内容
+chroma_db/
+*.sqlite3
+*.bin
+
+# ---- CodeGraph 本地索引 ----
+# 基于 AST 的本地代码索引，自动生成，不需要提交
+.codegraph/
+
+# ---- mcp 配置（含本地绝对路径，敏感）
+mcp_servers.json
+
+# ---- 临时 / 调试 / 补丁脚本 ----
+_patch*.py
+patch_*.py
+*_patch.py
+*.patch
+.debug
+.debug.py
+
+# ---- 编辑器 / 操作系统 ----
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+Thumbs.db
+
+# ---- 日志 ----
+*.log
+logs/
+
+# ---- Python 虚拟环境 ----
+venv/
+env/
+.venv/
+ENV/
+virtualenv/
+
+# ---- pip / poetry / 安装产物 ----
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# ---- 临时大文件（例如用于测试的大 PDF / 视频） ----
+*.tmp
+*.bak
+*.temp
+# 大于 50MB 的二进制文件建议单独确认
